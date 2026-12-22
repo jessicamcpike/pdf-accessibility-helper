@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-accessibility-helper"
+version = "0.1.0"
+description = "Find a website's PDFs, decide what to do with each one, and fix the simple problems."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = ["pikepdf>=10", "requests>=2.32", "beautifulsoup4>=4.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "reportlab>=4"]
+
+[project.scripts]
+pdfhelper = "pdfhelper.cli:main"
+
+[tool.setuptools]
+packages = ["pdfhelper"]
